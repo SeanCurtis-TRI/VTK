@@ -6,6 +6,10 @@
 #include <unistd.h> // gethostname(), sleep()
 #endif
 
+#include <iostream>
+
+using std::cout;
+
 //------------------------------------------------------------------------------
 VTK_ABI_NAMESPACE_BEGIN
 void vtkBreakPoint::Break()

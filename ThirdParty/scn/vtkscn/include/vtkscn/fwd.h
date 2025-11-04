@@ -945,7 +945,7 @@ SCN_GCC_POP
 #define SCN_FWD(x)          static_cast<decltype(x)&&>(x)
 #define SCN_DECLVAL(...)    static_cast<__VA_ARGS__ (*)()>(nullptr)()
 
-#define SCN_BEGIN_NAMESPACE inline namespace v4 {
+#define SCN_BEGIN_NAMESPACE inline namespace drake_vendor __attribute__((visibility("hidden"))) {
 #define SCN_END_NAMESPACE   }
 
 /////////////////////////////////////////////////////////////////

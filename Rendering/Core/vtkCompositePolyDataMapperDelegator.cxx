@@ -5,6 +5,8 @@
 #include "vtkCompositePolyDataMapper.h"
 #include "vtkObjectFactory.h"
 
+#include <exception>
+
 VTK_ABI_NAMESPACE_BEGIN
 //------------------------------------------------------------------------------
 vtkAbstractObjectFactoryNewMacro(vtkCompositePolyDataMapperDelegator);

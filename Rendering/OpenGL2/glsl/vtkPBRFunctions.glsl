@@ -39,9 +39,20 @@ vec3 DiffuseLambert(vec3 albedo)
 {
   return albedo * recPI;
 }
-vec3 SpecularIsotropic(float NdH, float NdV, float NdL, float HdL, float roughness,
+float DirectLightRoughness(float roughness)
+{
+  // With direct lights (point, spot, directional light), when roughness goes
+  // to zero, the specular highlight completely disappears. While mathematically
+  // correct, it is visually surprising. The physical equivalent of those point
+  // lights do *not* disappear in reflections. So, we'll address this by
+  // remapping input roughness [0, 1] to the range [0.05, 1.0], guaranteeing
+  // that lights create a specular highlight on the smoothest surfaces.
+  return 0.95 * roughness + 0.05;
+}
+vec3 SpecularIsotropic(float NdH, float NdV, float NdL, float HdL, float roughness_in,
   vec3 F0, vec3 F90, out vec3 F)
 {
+  float roughness = DirectLightRoughness(roughness_in);
   float D = D_GGX(NdH, roughness);
   float V = V_SmithCorrelated(NdV, NdL, roughness);
   F = F_Schlick(F0, F90, HdL);
@@ -64,10 +75,12 @@ float V_SmithGGXCorrelated_Anisotropic(float at, float ab, float TdV, float BdV,
   float lambdaL = NdV * length(vec3(at * TdL, ab * BdL, NdL));
   return 0.5 / (lambdaV + lambdaL);
 }
-vec3 SpecularAnisotropic(float at, float ab, vec3 l, vec3 t, vec3 b, vec3 h, float TdV,
+vec3 SpecularAnisotropic(float at_in, float ab_in, vec3 l, vec3 t, vec3 b, vec3 h, float TdV,
   float BdV, float NdH, float NdV, float NdL, float HdL, float roughness, float anisotropy,
   vec3 F0, vec3 F90, out vec3 F)
 {
+  float at = DirectLightRoughness(at_in);
+  float ab = DirectLightRoughness(ab_in);
   float TdL = dot(t, l);
   float BdL = dot(b, l);
   float TdH = dot(t, h);

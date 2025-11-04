@@ -83,6 +83,11 @@ DEFINE_POINTER_TO_FUNCTION(vtkXCreateWindow);
 DEFINE_POINTER_TO_FUNCTION(vtkXRootWindowOfScreen);
 DEFINE_POINTER_TO_FUNCTION(vtkXRootWindow);
 DEFINE_POINTER_TO_FUNCTION(vtkXGetVisualInfo);
+DEFINE_POINTER_TO_FUNCTION(vtkXClearWindow);
+DEFINE_POINTER_TO_FUNCTION(vtkXFreeColormap);
+DEFINE_POINTER_TO_FUNCTION(vtkXInitThreads);
+DEFINE_POINTER_TO_FUNCTION(vtkXMapRaised);
+DEFINE_POINTER_TO_FUNCTION(vtkXWindowEvent);
 
 // Xcursor API
 #if VTK_HAVE_XCURSOR
@@ -91,7 +96,7 @@ DEFINE_POINTER_TO_FUNCTION(vtkXcursorFilenameLoadCursor);
 #endif
 
 #define LOAD_POINTER_TO_FUNCTION(lib, symbol, name)                                                \
-  name = reinterpret_cast<name##Type>(vtkDynamicLoader::GetSymbolAddress(lib, #symbol));           \
+  name = reinterpret_cast<name##Type>(dlsym(lib, #symbol));                                        \
   if (name == nullptr)                                                                             \
   {                                                                                                \
     vtkLog(WARNING, "Failed to load symbol " #symbol);                                             \
@@ -179,6 +184,11 @@ extern "C"
       LOAD_POINTER_TO_FUNCTION(libX11, XRootWindowOfScreen, vtkXRootWindowOfScreen);
       LOAD_POINTER_TO_FUNCTION(libX11, XRootWindow, vtkXRootWindow);
       LOAD_POINTER_TO_FUNCTION(libX11, XGetVisualInfo, vtkXGetVisualInfo);
+      LOAD_POINTER_TO_FUNCTION(libX11, XClearWindow, vtkXClearWindow);
+      LOAD_POINTER_TO_FUNCTION(libX11, XFreeColormap, vtkXFreeColormap);
+      LOAD_POINTER_TO_FUNCTION(libX11, XInitThreads, vtkXInitThreads);
+      LOAD_POINTER_TO_FUNCTION(libX11, XMapRaised, vtkXMapRaised);
+      LOAD_POINTER_TO_FUNCTION(libX11, XWindowEvent, vtkXWindowEvent);
 #if VTK_HAVE_XCURSOR
       for (const char** libName = XCURSOR_LIBRARY_NAMES; *libName != nullptr; ++libName)
       {
@@ -265,6 +275,11 @@ extern "C"
       NULLIFY_POINTER_TO_FUNCTION(vtkXRootWindowOfScreen);
       NULLIFY_POINTER_TO_FUNCTION(vtkXRootWindow);
       NULLIFY_POINTER_TO_FUNCTION(vtkXGetVisualInfo);
+      NULLIFY_POINTER_TO_FUNCTION(vtkXClearWindow);
+      NULLIFY_POINTER_TO_FUNCTION(vtkXFreeColormap);
+      NULLIFY_POINTER_TO_FUNCTION(vtkXInitThreads);
+      NULLIFY_POINTER_TO_FUNCTION(vtkXMapRaised);
+      NULLIFY_POINTER_TO_FUNCTION(vtkXWindowEvent);
 
 // Xcursor API
 #if VTK_HAVE_XCURSOR

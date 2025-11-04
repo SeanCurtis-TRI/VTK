@@ -13,9 +13,13 @@
 #include "vtkObjectFactory.h"
 #include "vtkSmartPointer.h"
 
+#include <iostream>
 #include <mutex>
 #include <sstream>
 #include <thread>
+
+using std::cerr;
+using std::cout;
 
 namespace
 {
@@ -246,6 +250,7 @@ void vtkOutputWindow::DisplayText(const char* txt)
       break;
   }
 
+#if 0  // Disabled for Drake.
   if (this->PromptUser && this->CurrentMessageType != MESSAGE_TYPE_TEXT &&
     stream_type != StreamType::Null)
   {
@@ -261,6 +266,7 @@ void vtkOutputWindow::DisplayText(const char* txt)
       this->PromptUser = false;
     }
   }
+#endif
 
   this->InvokeEvent(vtkCommand::MessageEvent, const_cast<char*>(txt));
   if (this->CurrentMessageType == MESSAGE_TYPE_TEXT)

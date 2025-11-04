@@ -106,12 +106,16 @@ vtkXOpenGLRenderWindowInternal::vtkXOpenGLRenderWindowInternal(vtkRenderWindow*)
 {
   this->ContextId = nullptr;
   this->FBConfig = None;
+#if 0  // Drake handles X11 loading on its own.
   vtkX11FunctionsInitialize();
+#endif
 }
 
 vtkXOpenGLRenderWindowInternal::~vtkXOpenGLRenderWindowInternal()
 {
+#if 0  // Drake never unloads shared libraries.
   vtkX11FunctionsFinalize();
+#endif
 }
 
 vtkStandardNewMacro(vtkXOpenGLRenderWindow);
@@ -1437,6 +1441,9 @@ bool vtkXOpenGLRenderWindow::EnsureDisplay()
 
 bool vtkXOpenGLRenderWindow::EnsureGLX()
 {
+#if 1  // Drake handles GLX and Display setup directly.
+  return true;
+#else
   if (!::GLADGLXLibraryDisplayOpened.exchange(true))
   {
     ::GLADGLXLibraryDisplay = vtkXOpenDisplay(static_cast<char*>(nullptr));
@@ -1464,6 +1471,7 @@ bool vtkXOpenGLRenderWindow::EnsureGLX()
   {
     return (::GLXVersion > 0);
   }
+#endif
 }
 
 // Get this RenderWindow's parent X window id.
